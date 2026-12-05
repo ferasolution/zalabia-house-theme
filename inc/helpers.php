@@ -1,0 +1,128 @@
+<?php
+/**
+ * Settings helpers and the data handed to the front-page script.
+ *
+ * @package zalabia-house
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Default values for every Customizer setting.
+ *
+ * @return array
+ */
+function zh_defaults() {
+	$media = ZH_URI . '/assets/media/';
+	return array(
+		'whatsapp'         => '14433336483',
+		'whatsapp_display' => '443-333-6483',
+		'instagram'        => 'https://www.instagram.com/zalabia.house',
+		'hero_video'       => $media . 'hero.mp4',
+		'hero_poster'      => $media . 'hero-poster.webp',
+		'pair_discount'    => 10,
+		'hours_0'          => '12-22',
+		'hours_1'          => '14-22',
+		'hours_2'          => '14-22',
+		'hours_3'          => '14-22',
+		'hours_4'          => '14-22',
+		'hours_5'          => '14-24',
+		'hours_6'          => '12-24',
+		'trays'            => "Box of 12 | 12 | 1 | 3 | 6.99\nSmall tray | 40 | 4 | 10 | 39\nMedium tray | 80 | 11 | 20 | 69\nLarge tray | 150 | 21 | 40 | 119",
+		'address'          => '',
+		'map_url'          => '',
+	);
+}
+
+/**
+ * Read one theme setting with its default.
+ *
+ * @param string $key Setting key without prefix.
+ * @return mixed
+ */
+function zh_opt( $key ) {
+	$defaults = zh_defaults();
+	$value    = get_theme_mod( 'zh_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
+	if ( '' === $value && isset( $defaults[ $key ] ) && ! in_array( $key, array( 'address', 'map_url' ), true ) ) {
+		$value = $defaults[ $key ];
+	}
+	return $value;
+}
+
+/**
+ * WhatsApp number as digits only.
+ *
+ * @return string
+ */
+function zh_wa_number() {
+	return preg_replace( '/\D+/', '', (string) zh_opt( 'whatsapp' ) );
+}
+
+/**
+ * Instagram handle derived from the profile URL, with a leading @.
+ *
+ * @return string
+ */
+function zh_ig_handle() {
+	$path = trim( (string) wp_parse_url( zh_opt( 'instagram' ), PHP_URL_PATH ), '/' );
+	$path = $path ? explode( '/', $path )[0] : 'zalabia.house';
+	return '@' . $path;
+}
+
+/**
+ * Opening hours as [open, close] per weekday, 0 = Sunday. Closed days are [0, 0].
+ *
+ * @return array
+ */
+function zh_hours() {
+	$out = array();
+	for ( $d = 0; $d < 7; $d++ ) {
+		$raw = strtolower( trim( (string) zh_opt( 'hours_' . $d ) ) );
+		if ( preg_match( '/^(\d{1,2}(?:\.\d+)?)\s*-\s*(\d{1,2}(?:\.\d+)?)$/', $raw, $m ) ) {
+			$out[] = array( (float) $m[1], (float) $m[2] );
+		} else {
+			$out[] = array( 0, 0 );
+		}
+	}
+	return $out;
+}
+
+/**
+ * Party trays from the Customizer text: "Name | pieces | serves from | serves to | price" per line.
+ *
+ * @return array
+ */
+function zh_trays() {
+	$out   = array();
+	$lines = preg_split( '/\r\n|\r|\n/', (string) zh_opt( 'trays' ) );
+	foreach ( $lines as $line ) {
+		$parts = array_map( 'trim', explode( '|', $line ) );
+		if ( count( $parts ) < 5 || '' === $parts[0] ) {
+			continue;
+		}
+		$out[] = array(
+			'n'  => sanitize_text_field( $parts[0] ),
+			'pc' => absint( $parts[1] ),
+			's'  => array( absint( $parts[2] ), absint( $parts[3] ) ),
+			'p'  => (float) $parts[4],
+		);
+	}
+	return $out;
+}
+
+/**
+ * Everything the front-page script needs, as plain data.
+ *
+ * @return array
+ */
+function zh_front_data() {
+	return array(
+		'wa'       => zh_wa_number(),
+		'ig'       => esc_url_raw( zh_opt( 'instagram' ) ),
+		'media'    => ZH_URI . '/assets/media/',
+		'menu'     => zh_menu_data(),
+		'trays'    => zh_trays(),
+		'hours'    => zh_hours(),
+		'discount' => max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) ),
+	);
+}
