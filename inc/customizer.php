@@ -20,7 +20,7 @@ function zh_customize( $wp_customize ) {
 	/* Contact */
 	$wp_customize->add_section( 'zh_contact', array( 'title' => __( 'Contact and ordering', 'zalabia-house' ), 'panel' => 'zh_panel' ) );
 	$fields = array(
-		'whatsapp'         => array( __( 'WhatsApp number with country code (digits only, e.g. 14433336483)', 'zalabia-house' ), 'text', 'sanitize_text_field' ),
+		'whatsapp'         => array( __( 'WhatsApp number with country code (digits only, e.g. 15550102468)', 'zalabia-house' ), 'text', 'sanitize_text_field' ),
 		'whatsapp_display' => array( __( 'WhatsApp number as shown on the site', 'zalabia-house' ), 'text', 'sanitize_text_field' ),
 		'instagram'        => array( __( 'Instagram profile URL', 'zalabia-house' ), 'url', 'esc_url_raw' ),
 		'address'          => array( __( 'Street address (shown under Find us)', 'zalabia-house' ), 'textarea', 'sanitize_textarea_field' ),

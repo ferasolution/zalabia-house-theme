@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 function zh_defaults() {
 	$media = ZH_URI . '/assets/media/';
 	return array(
-		'whatsapp'         => '14433336483',
-		'whatsapp_display' => '443-333-6483',
+		'whatsapp'         => '15550102468',
+		'whatsapp_display' => '(555) 010-2468',
 		'instagram'        => 'https://www.instagram.com/zalabia.house',
 		'hero_video'       => $media . 'hero.mp4',
 		'hero_poster'      => $media . 'hero-poster.webp',
