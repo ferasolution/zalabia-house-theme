@@ -54,14 +54,14 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 <section class="band sig" id="signature">
 <div class="wrap">
 <div class="pics">
-<div class="ph rv p1"><span class="tagp">House favourite</span><img src="<?php echo esc_url( $zh_media ); ?>zalabia-bowl.webp" alt="A bowl of golden zalabia soaked in syrup and topped with nuts" loading="lazy"></div>
+<div class="ph rv p1"><span class="tagp">House favourite</span><img src="<?php echo esc_url( $zh_media ); ?>zalabia-bowl.webp" alt="A bowl of golden, freshly fried zalabia" loading="lazy"></div>
 <div class="ph rv p2 par" data-speed="-0.08"><img src="<?php echo esc_url( $zh_media ); ?>honey.webp" alt="Syrup being drizzled from a dipper" loading="lazy"></div>
 </div>
 <div>
 <span class="label">Our signature</span>
 <h2>Classic zalabia, the way it is meant to be</h2>
 <p class="sub">A light yeast dough, fried to order until deep gold, then dipped straight into warm syrup. Crisp outside, soft and airy inside, and best eaten in the first five minutes.</p>
-<div class="ingr"><span>Fried to order</span><span>Warm syrup</span><span>Crushed nuts</span><span>Halal ingredients</span></div>
+<div class="ingr"><span>Fried to order</span><span>Warm syrup</span><span>Soft and airy inside</span><span>Halal ingredients</span></div>
 <div class="sigrow"><span class="price">$6.99</span><a class="btn b-copper mag" id="sigBtn" href="#" target="_blank" rel="noopener">Order a box</a><a class="btn b-line mag" href="#pair">Pair it with coffee</a></div>
 </div>
 </div>
