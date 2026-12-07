@@ -14,12 +14,13 @@ defined( 'ABSPATH' ) || exit;
  */
 function zh_defaults() {
 	$media = ZH_URI . '/assets/media/';
+	$ver   = '?v=' . zh_media_ver();
 	return array(
 		'whatsapp'         => '15550102468',
 		'whatsapp_display' => '(555) 010-2468',
 		'instagram'        => 'https://www.instagram.com/zalabia.house',
-		'hero_video'       => $media . 'hero.mp4',
-		'hero_poster'      => $media . 'hero-poster.webp',
+		'hero_video'       => $media . 'hero.mp4' . $ver,
+		'hero_poster'      => $media . 'hero-poster.webp' . $ver,
 		'pair_discount'    => 10,
 		'hours_0'          => '12-22',
 		'hours_1'          => '14-22',
@@ -120,9 +121,38 @@ function zh_front_data() {
 		'wa'       => zh_wa_number(),
 		'ig'       => esc_url_raw( zh_opt( 'instagram' ) ),
 		'media'    => ZH_URI . '/assets/media/',
+		'mv'       => zh_media_ver(),
 		'menu'     => zh_menu_data(),
 		'trays'    => zh_trays(),
 		'hours'    => zh_hours(),
 		'discount' => max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) ),
 	);
+}
+
+/**
+ * Version stamp for the media folder: changes whenever any photo or video is replaced,
+ * so browsers fetch the new file instead of a cached copy with the same name.
+ *
+ * @return string
+ */
+function zh_media_ver() {
+	static $ver = null;
+	if ( null === $ver ) {
+		$latest = 0;
+		foreach ( (array) glob( ZH_DIR . '/assets/media/*' ) as $file ) {
+			$latest = max( $latest, (int) @filemtime( $file ) );
+		}
+		$ver = $latest ? (string) $latest : ZH_VERSION;
+	}
+	return $ver;
+}
+
+/**
+ * URL of one theme media file, with the version stamp.
+ *
+ * @param string $file File name inside assets/media.
+ * @return string
+ */
+function zh_media( $file ) {
+	return ZH_URI . '/assets/media/' . $file . '?v=' . zh_media_ver();
 }

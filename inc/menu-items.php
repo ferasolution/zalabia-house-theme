@@ -252,7 +252,7 @@ function zh_menu_data() {
 		if ( ! $photo ) {
 			$key   = sanitize_file_name( (string) get_post_meta( $p->ID, 'zh_photo', true ) );
 			$key   = $key ? $key : ( 'sweet' === $cat ? 'zalabia-bowl' : ( 'tea' === $cat ? 'karak' : 'latte-top' ) );
-			$photo = ZH_URI . '/assets/media/' . $key . '.webp';
+			$photo = zh_media( $key . '.webp' );
 		}
 		$out[] = array(
 			'id'  => 'm' . $p->ID,

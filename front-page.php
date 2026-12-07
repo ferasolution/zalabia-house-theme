@@ -54,8 +54,8 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 <section class="band sig" id="signature">
 <div class="wrap">
 <div class="pics">
-<div class="ph rv p1"><span class="tagp">House favourite</span><img src="<?php echo esc_url( $zh_media ); ?>zalabia-bowl.webp" alt="A bowl of golden, freshly fried zalabia" loading="lazy"></div>
-<div class="ph rv p2 par" data-speed="-0.08"><img src="<?php echo esc_url( $zh_media ); ?>honey.webp" alt="Syrup being drizzled from a dipper" loading="lazy"></div>
+<div class="ph rv p1"><span class="tagp">House favourite</span><img src="<?php echo esc_url( zh_media( 'zalabia-bowl.webp' ) ); ?>" alt="A bowl of golden, freshly fried zalabia" loading="lazy"></div>
+<div class="ph rv p2 par" data-speed="-0.08"><img src="<?php echo esc_url( zh_media( 'honey.webp' ) ); ?>" alt="Syrup being drizzled from a dipper" loading="lazy"></div>
 </div>
 <div>
 <span class="label">Our signature</span>
@@ -71,11 +71,11 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 <div class="wrap">
 <div class="head"><h2>Why people keep coming back to Zalabia House</h2><p class="sub">Small things done properly: hot zalabia, a real cup of coffee, and ordering that takes one message.</p></div>
 <div class="bento">
-<article class="tile dark t-fry"><div class="bgimg"><video class="lv" muted loop playsinline preload="none" poster="<?php echo esc_url( $zh_media ); ?>fry-poster.webp" data-src="<?php echo esc_url( $zh_media ); ?>fry.mp4" aria-hidden="true"></video></div>
+<article class="tile dark t-fry"><div class="bgimg"><video class="lv" muted loop playsinline preload="none" poster="<?php echo esc_url( zh_media( 'fry-poster.webp' ) ); ?>" data-src="<?php echo esc_url( zh_media( 'fry.mp4' ) ); ?>" aria-hidden="true"></video></div>
 <div><h3>Fried to order, every single time</h3><p style="margin-top:10px;max-width:30em">Nothing waits under a heat lamp. Your zalabia goes into the oil when you order and reaches you crisp outside, soft and airy inside.</p></div></article>
 <article class="tile t-open"><p>Right now</p><div><div class="big" id="openBig"></div><p id="openSub"></p></div><a class="more" href="#visit">See all hours</a></article>
 <article class="tile t-wa"><p>Order ahead</p><div><div class="num"><?php echo esc_html( $zh_wa_display ); ?></div><p>Message us on WhatsApp at least 24 hours ahead and we will have it ready.</p></div><a class="more wa-order" href="#" target="_blank" rel="noopener">Start a chat</a></article>
-<article class="tile dark t-pair"><div class="bgimg"><img src="<?php echo esc_url( $zh_media ); ?>latte-table.webp" alt="" loading="lazy"></div><h3>Pair and save <?php echo esc_html( $zh_disc ); ?>%</h3><p>Any zalabia with any drink.</p><a class="more" href="#pair">Build your pair</a></article>
+<article class="tile dark t-pair"><div class="bgimg"><img src="<?php echo esc_url( zh_media( 'latte-table.webp' ) ); ?>" alt="" loading="lazy"></div><h3>Pair and save <?php echo esc_html( $zh_disc ); ?>%</h3><p>Any zalabia with any drink.</p><a class="more" href="#pair">Build your pair</a></article>
 <article class="tile t-ig"><h3><?php echo esc_html( $zh_ig_handle ); ?></h3><p>Daily specials and fresh batches.</p><a class="more ig-link" href="#" target="_blank" rel="noopener">Follow us</a></article>
 <article class="tile t-tray"><div style="flex:1"><h3>Party trays for Eid, weddings and office days</h3><p style="margin-top:8px">Syrup on the side so it stays crisp. Feeds 4 to 40 people.</p><a class="more" href="#order" style="margin-top:14px">Plan a tray</a></div><div class="from">from $39</div></article>
 </div>
@@ -185,7 +185,7 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 </section>
 
 <section class="cta">
-<div class="bg par" data-speed="0.12" aria-hidden="true"><img src="<?php echo esc_url( $zh_media ); ?>latte-top.webp" alt="" loading="lazy"></div>
+<div class="bg par" data-speed="0.12" aria-hidden="true"><img src="<?php echo esc_url( zh_media( 'latte-top.webp' ) ); ?>" alt="" loading="lazy"></div>
 <div class="wrap">
 <h2>Hungry yet?</h2>
 <p>Fresh zalabia and a warm cup are one message away at Zalabia House.</p>

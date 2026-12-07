@@ -8,7 +8,7 @@ const money=n=>'$'+Number(n||0).toFixed(2).replace(/\.00$/,'');
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(pointer:fine)').matches;
-const M=Z.media||'';
+const M=Z.media||'';const MV=Z.mv?'?v='+Z.mv:'';
 /* menu items come from WP Admin > Menu items: a = drawing key for the pair builder, img = photo URL */
 const menu=(Z.menu||[]).map(i=>({...i,a:[['syrup','choc','pista','lotus','cinn','cream'].includes(i.a)?'plate':'cup',i.a]}));
 const cats=[['all','Everything'],['sweet','Zalabia and desserts'],['coffee','Coffee'],['tea','Tea']].filter(([id])=>id==='all'||menu.some(m=>m.c===id));
@@ -122,7 +122,7 @@ steps.forEach(s=>ioS.observe(s));}
 /* sideways gallery: vertical scroll drives the track */
 {const sec=$('gallery'),track=$('hsTrack'),count=$('hsCount');
 const cards=[['latte-top','Spanish latte','Our best seller',1],['zalabia-bowl','Zalabia in syrup','Fresh from the fryer'],['v:latte-pour','Latte art','Poured by hand, every cup',1],['mint-set','Moroccan mint tea','Poured the traditional way'],['v:arabic-tea','Tea, the old way','Slow pours and good company',1],['karak','Karak chai','Slow-cooked with saffron'],['latte-flowers','Coffee for two','Order one for a friend'],['beans-wide','Fresh beans','Roasted for us',1]];
-track.innerHTML=cards.map(([img,b,s,w])=>{const v=img.startsWith('v:'),n=img.replace('v:','');const media=v?`<span class="live">Video</span><video class="lv" muted loop playsinline preload="none" poster="${M}${n}-poster.webp" data-src="${M}${n}.mp4" aria-label="${b}"></video>`:`<img src="${M}${n}.webp" alt="${b}" loading="lazy">`;return `<figure class="hs-card${w?' wide':''}" style="margin:0"><div class="ph">${media}</div><figcaption><b>${b}</b><br><span>${s}</span></figcaption></figure>`;}).join('');
+track.innerHTML=cards.map(([img,b,s,w])=>{const v=img.startsWith('v:'),n=img.replace('v:','');const media=v?`<span class="live">Video</span><video class="lv" muted loop playsinline preload="none" poster="${M}${n}-poster.webp${MV}" data-src="${M}${n}.mp4${MV}" aria-label="${b}"></video>`:`<img src="${M}${n}.webp${MV}" alt="${b}" loading="lazy">`;return `<figure class="hs-card${w?' wide':''}" style="margin:0"><div class="ph">${media}</div><figcaption><b>${b}</b><br><span>${s}</span></figcaption></figure>`;}).join('');
 let dist=0;const size=()=>{dist=Math.max(0,track.scrollWidth-innerWidth);sec.style.height=(innerHeight+dist)+'px';};
 const roH=new ResizeObserver(size);roH.observe(track);size();
 const upd=()=>{const r=sec.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(dist||1)));track.style.transform=`translateX(${-p*dist}px)`;count.textContent=`${Math.min(cards.length,1+Math.round(p*(cards.length-1)))} / ${cards.length}`;};
@@ -169,7 +169,7 @@ try{window.open(url,'_blank','noopener');}catch(err){}});}
 document.querySelectorAll('video.lv').forEach(v=>ioV.observe(v));}
 
 /* instagram grid */
-$('gal').innerHTML=['zalabia-bowl','latte-flowers','mint-pour','karak','zalabia-caramel','latte-top'].map(i=>`<a href="${IG}" target="_blank" rel="noopener" aria-label="Open Zalabia House on Instagram"><img src="${M}${i}.webp" alt="" loading="lazy"><svg class="igi"><use href="#ig"/></svg></a>`).join('');
+$('gal').innerHTML=['zalabia-bowl','latte-flowers','mint-pour','karak','zalabia-caramel','latte-top'].map(i=>`<a href="${IG}" target="_blank" rel="noopener" aria-label="Open Zalabia House on Instagram"><img src="${M}${i}.webp${MV}" alt="" loading="lazy"><svg class="igi"><use href="#ig"/></svg></a>`).join('');
 
 /* reveal photos once, parallax, progress, nav */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
