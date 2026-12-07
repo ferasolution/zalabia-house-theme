@@ -195,7 +195,7 @@ function zh_seed_menu() {
 		return;
 	}
 	$items = array(
-		array( 'Classic zalabia', 'Fried to order and dipped in light syrup with a touch of rose water.', 6.99, 'sweet', 'syrup', 'House favourite', 'zalabia-bowl' ),
+		array( 'Classic zalabia', 'Fried to order and dipped in warm, light syrup.', 6.99, 'sweet', 'syrup', 'House favourite', 'zalabia-bowl' ),
 		array( 'Nutella zalabia', 'Warm Nutella over every piece. The one the kids always pick.', 8.49, 'sweet', 'choc', '', 'zalabia-caramel' ),
 		array( 'Pistachio crunch', 'Syrup, crushed pistachio and a spoon of ashta cream on the side.', 8.99, 'sweet', 'pista', '', 'zalabia-wide' ),
 		array( 'Lotus Biscoff', 'Melted Biscoff spread with crumbled Lotus biscuits.', 8.99, 'sweet', 'lotus', '', 'zalabia-caramel' ),
@@ -267,3 +267,24 @@ function zh_menu_data() {
 	}
 	return $out;
 }
+
+/**
+ * One-time content fix: the client does not want rose water mentioned.
+ * Runs once on any request after deploy and then marks itself done.
+ */
+function zh_fix_rose_water() {
+	if ( get_option( 'zh_fix_rose_water' ) ) {
+		return;
+	}
+	$posts = get_posts( array( 'post_type' => 'zh_menu_item', 'post_status' => 'any', 'numberposts' => -1 ) );
+	foreach ( $posts as $p ) {
+		if ( false === stripos( $p->post_excerpt, 'rose water' ) ) {
+			continue;
+		}
+		$text = preg_replace( '/\s*(and\s+|with\s+)?(a\s+touch\s+of\s+)?rose\s+water/i', '', $p->post_excerpt );
+		$text = preg_replace( '/light syrup\s*\./i', 'warm, light syrup.', $text );
+		wp_update_post( array( 'ID' => $p->ID, 'post_excerpt' => trim( $text ) ) );
+	}
+	update_option( 'zh_fix_rose_water', 1 );
+}
+add_action( 'init', 'zh_fix_rose_water', 20 );
