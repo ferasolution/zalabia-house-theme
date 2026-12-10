@@ -63,7 +63,9 @@ $('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td
 {const ns=$('navStatus');$('hbOpen').textContent=ns.querySelector('span').textContent;if(ns.classList.contains('closed'))$('hbDot').classList.add('off');}
 
 /* film: play once the loader is gone */
-{const v=$('film');const go=()=>{if(reduce)return;const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+{const v=$('film');/* the film loads only after the loader, so it never competes with the first paint */
+const pick=()=>{const sm=v.dataset.srcSmall;return sm&&matchMedia('(max-width: 760px)').matches?sm:v.dataset.src;};
+const go=()=>{if(reduce)return;if(!v.getAttribute('src')){v.src=pick();}const p=v.play();if(p&&p.catch)p.catch(()=>{});};
 const obs=new MutationObserver(()=>{if(document.body.classList.contains('ready')){go();obs.disconnect();}});obs.observe(document.body,{attributes:true,attributeFilter:['class']});
 v.addEventListener('playing',()=>{v.previousElementSibling.style.opacity=0;});}
 
@@ -193,6 +195,8 @@ if(fine&&!reduce){const c=$('cur');document.addEventListener('pointerover',e=>{c
 /* ---------- WebGL: 3D coffee beans ---------- */
 const cv=$('gl');const hero=cv.parentElement;
 let gl=null;try{gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});}catch(e){}
+/* devices without a graphics chip draw WebGL on the CPU and stutter: they get the light SVG beans */
+if(gl){try{const di=gl.getExtension('WEBGL_debug_renderer_info');const rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn))gl=null;}catch(e){}}
 const fallback=()=>{document.documentElement.classList.add('nogl');cv.style.display='none';
 const fb=$('fallback');const sp=[[4,10],[40,6],[62,4],[92,8],[86,26],[96,46]];
 fb.setAttribute('viewBox','0 0 100 100');fb.setAttribute('preserveAspectRatio','none');

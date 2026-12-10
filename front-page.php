@@ -22,7 +22,7 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 <section class="hero" id="home">
 <div class="film" aria-hidden="true">
 <img src="<?php echo esc_url( $zh_poster ); ?>" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
-<video id="film" muted loop playsinline preload="auto" poster="<?php echo esc_url( $zh_poster ); ?>"><?php if ( zh_defaults()['hero_video'] === $zh_video ) : ?><source src="<?php echo esc_url( zh_media( 'hero-480.mp4' ) ); ?>" type="video/mp4" media="(max-width: 760px)"><?php endif; ?><source src="<?php echo esc_url( $zh_video ); ?>" type="video/mp4"></video>
+<video id="film" muted loop playsinline preload="none" poster="<?php echo esc_url( $zh_poster ); ?>" data-src="<?php echo esc_url( $zh_video ); ?>"<?php if ( zh_defaults()['hero_video'] === $zh_video ) : ?> data-src-small="<?php echo esc_url( zh_media( 'hero-480.mp4' ) ); ?>"<?php endif; ?>></video>
 </div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <svg class="fallback" id="fallback" aria-hidden="true"></svg>
