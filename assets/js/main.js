@@ -1,4 +1,4 @@
-/* Zalabia House front page. Data comes from window.ZH (set in functions.php). */
+/* Zalabia House pages. Data comes from window.ZH (set in functions.php). Every block checks its own elements, so it runs on any page. */
 {
 const Z=window.ZH||{};
 const WA=Z.wa||'',IG=Z.ig||'#';
@@ -33,7 +33,7 @@ nodes.forEach(n=>{const parts=n.nodeValue.split('Zalabia House');const frag=docu
 
 
 /* ---------- loader ---------- */
-{const L=$('loader'),fill=$('lfill'),bar=$('lbar'),pct=$('lpct'),word=$('lword');
+if($('loader')){const L=$('loader'),fill=$('lfill'),bar=$('lbar'),pct=$('lpct'),word=$('lword');
 let seen=false;try{seen=sessionStorage.getItem('zh-seen')==='1';sessionStorage.setItem('zh-seen','1');}catch(e){}
 const letters=[['Z',1],['A',0],['L',0],['A',0],['B',0],['I',0],['A',0],[' ',2],['H',1],['O',0],['U',0],['S',0],['E',0]];
 word.innerHTML=letters.map(([c,big],i)=>c===' '?'<span class="sp"></span>':`<span class="ch" style="animation-delay:${.15+i*.05}s;font-size:${big?'1em':'.68em'};align-self:flex-end">${c}</span>`).join('');
@@ -54,17 +54,17 @@ const [o,c]=H[d];const open=h>=o&&h<c;const yo=H[(d+6)%7];const lateOpen=yo[1]>2
 const isOpen=open||lateOpen;
 const next=h<o?`Opens today at ${fmt(o)}`:`Opens ${DAYS[(d+1)%7]} at ${fmt(H[(d+1)%7][0])}`;
 const ns=$('navStatus');ns.querySelector('span').textContent=isOpen?`Open until ${fmt(c)}`:'Closed now';if(!isOpen)ns.classList.add('closed');
-$('openBig').textContent=isOpen?'Open now':'Closed now';$('openBig').className='big '+(isOpen?'on':'off');
-$('openSub').textContent=isOpen?`Serving until ${fmt(c)} today`:next;
-$('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${DAYS[i]}${i===d?' (today)':''}</td><td>${fmt(H[i][0])} to ${fmt(H[i][1])}</td></tr>`).join('');}
+if($('openBig')){$('openBig').textContent=isOpen?'Open now':'Closed now';$('openBig').className='big '+(isOpen?'on':'off');}
+if($('openSub'))$('openSub').textContent=isOpen?`Serving until ${fmt(c)} today`:next;
+if($('hours'))$('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${DAYS[i]}${i===d?' (today)':''}</td><td>${fmt(H[i][0])} to ${fmt(H[i][1])}</td></tr>`).join('');}
 
 
 
 /* hero bar status mirrors the nav */
-{const ns=$('navStatus');$('hbOpen').textContent=ns.querySelector('span').textContent;if(ns.classList.contains('closed'))$('hbDot').classList.add('off');}
+if($('hbOpen')){const ns=$('navStatus');$('hbOpen').textContent=ns.querySelector('span').textContent;if(ns.classList.contains('closed'))$('hbDot').classList.add('off');}
 
 /* film: play once the loader is gone */
-{const v=$('film');/* the film loads only after the loader, so it never competes with the first paint */
+if($('film')){const v=$('film');/* the film loads only after the loader, so it never competes with the first paint */
 const pick=()=>{const sm=v.dataset.srcSmall;return sm&&matchMedia('(max-width: 760px)').matches?sm:v.dataset.src;};
 const go=()=>{if(reduce)return;if(!v.getAttribute('src')){v.src=pick();}const p=v.play();if(p&&p.catch)p.catch(()=>{});};
 const obs=new MutationObserver(()=>{if(document.body.classList.contains('ready')){go();obs.disconnect();}});obs.observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -93,13 +93,13 @@ const art=a=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" ar
 
 
 /* marquee */
-{const bean='<svg viewBox="-30 -40 60 80" aria-hidden="true"><use href="#bean" x="-30" y="-40" width="60" height="80"/></svg>';
-const r1=['Fresh zalabia','Spanish latte','Karak chai','Party trays','Arabic coffee'].map(t=>`<span>${t}${bean}</span>`).join('');
+if($('row1')){const bean='<svg viewBox="-30 -40 60 80" aria-hidden="true"><use href="#bean" x="-30" y="-40" width="60" height="80"/></svg>';
+const r1=['Fresh zalabia','Kunafa','Baklava','Dubai strawberry cup','Party trays','Karak chai'].map(t=>`<span>${t}${bean}</span>`).join('');
 const r2=['No regrets','Just dessert','Fried to order','Made for sharing'].map(t=>`<span>${t}${bean}</span>`).join('');
 $('row1').innerHTML=r1+r1;$('row2').innerHTML=r2+r2+r2;}
 
 /* menu list with floating photo preview */
-{const list=$('mlist'),tabs=$('mtabs'),fl=$('floatimg'),fs=$('floatsrc');let cur='all';
+if($('mlist')){const list=$('mlist'),tabs=$('mtabs'),fl=$('floatimg'),fs=$('floatsrc');let cur='all';
 const render=()=>{list.innerHTML=menu.filter(i=>cur==='all'||i.c===cur).map((i,k)=>`<${i.url?'a':'article'} class="mrow"${i.url?` href="${esc(i.url)}"`:''} data-img="${esc(i.img)}" style="animation-delay:${k*.04}s"><div class="th"><img src="${esc(i.img)}" alt="" loading="lazy"></div><div><h3>${esc(i.n)}${i.t?`<span class="tag">${esc(i.t)}</span>`:''}</h3><p>${esc(i.d)}</p></div><span class="price">${money(i.p)}</span></${i.url?'a':'article'}>`).join('');
 tabs.innerHTML=cats.map(([id,l])=>`<button type="button" class="chip" data-c="${id}" aria-pressed="${cur===id}">${l}<small>${id==='all'?menu.length:menu.filter(m=>m.c===id).length}</small></button>`).join('');};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;render();});render();
@@ -109,7 +109,7 @@ list.addEventListener('pointermove',e=>{tx=e.clientX+170;ty=e.clientY;});
 list.addEventListener('pointerleave',()=>{fl.classList.remove('on');cancelAnimationFrame(raf);raf=0;});}}
 
 /* process: pinned stage that changes with the step in view */
-{const st=$('pstage');
+if($('pstage')){const st=$('pstage');
 const balls=(cx,cy,n,r)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return `<circle cx="${cx+Math.cos(a)*r*1.6*(i%2?1:.6)}" cy="${cy+Math.sin(a)*r*.7}" r="${r}" fill="url(#ball)"/>`;}).join('');
 const scenes=[
 `<g class="st"><use href="#bean" x="150" y="120" width="70" height="94" transform="rotate(-20 185 167)"/><use href="#bean" x="280" y="150" width="60" height="80" transform="rotate(30 310 190)"/><circle cx="250" cy="300" r="90" fill="url(#ball)"/><ellipse cx="220" cy="265" rx="26" ry="14" fill="#fff6d8" opacity=".7"/><use href="#bean" x="190" y="360" width="50" height="66" transform="rotate(70 215 393)"/></g>`,
@@ -125,7 +125,7 @@ steps.forEach(s=>ioS.observe(s));}
 
 
 /* sideways gallery: vertical scroll drives the track */
-{const sec=$('gallery'),track=$('hsTrack'),count=$('hsCount');
+if($('hsTrack')){const sec=$('gallery'),track=$('hsTrack'),count=$('hsCount');
 const cards=(Z.gallery&&Z.gallery.length)?Z.gallery:[['latte-top','Spanish latte','Our best seller',1],['zalabia-bowl','Zalabia in syrup','Fresh from the fryer']];
 track.innerHTML=cards.map(([img,b,s,w])=>{const v=img.startsWith('v:'),n=img.replace('v:','');const media=v?`<span class="live">Video</span><video class="lv" muted loop playsinline preload="none" poster="${M}${n}-poster.webp${MV}" data-src="${M}${n}.mp4${MV}" aria-label="${b}"></video>`:`<img src="${M}${n}.webp${MV}" alt="${b}" loading="lazy">`;return `<figure class="hs-card${w?' wide':''}" style="margin:0"><div class="ph">${media}</div><figcaption><b>${b}</b><br><span>${s}</span></figcaption></figure>`;}).join('');
 let dist=0;const size=()=>{dist=Math.max(0,track.scrollWidth-innerWidth);sec.style.height=(innerHeight+dist)+'px';};
@@ -134,7 +134,7 @@ const upd=()=>{const r=sec.getBoundingClientRect();const p=Math.min(1,Math.max(0
 addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',()=>{size();upd();});upd();}
 
 /* pair builder */
-{const S=menu.filter(m=>m.a[0]==='plate'),D=menu.filter(m=>m.a[0]==='cup');if(!S.length||!D.length){const ps=$('pair');if(ps)ps.style.display='none';}else{let s=S[0],d=D[Math.min(1,D.length-1)],last={};
+if($('pairArt')){const S=menu.filter(m=>m.a[0]==='plate'),D=menu.filter(m=>m.a[0]==='cup');if(!S.length||!D.length){const ps=$('pair');if(ps)ps.style.display='none';}else{let s=S[0],d=D[Math.min(1,D.length-1)],last={};
 const draw=()=>{const full=s.p+d.p,deal=Math.round(full*(100-DISC))/100;
 $('pairArt').innerHTML=`<g class="${last.s!==s.id?'swap':''}"><g transform="translate(10 20)">${plate(s.a[1])}</g></g><g class="${last.d!==d.id?'swap':''}"><g transform="translate(300 20)">${cup(d.a[1])}</g></g>`;
 last={s:s.id,d:d.id};
@@ -146,7 +146,7 @@ $('pickS').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('pickD').addEventListener('click',e=>{const b=e.target.closest('button');if(b){d=D.find(x=>x.id===b.dataset.id);draw();}});draw();}}
 
 /* party tray calculator + WhatsApp form */
-{const g=$('guests'),sel=$('f-size');let chosen='';
+if($('guests')){const g=$('guests'),sel=$('f-size');let chosen='';
 sel.innerHTML=trays.map(t=>`<option>${esc(t.n)}</option>`).join('');
 const pick=n=>trays.find(t=>n<=t.s[1])||trays[trays.length-1];
 const tray=pc=>{const n=Math.min(26,Math.max(5,Math.round(pc/6)));let out='',row=0,left=n,k=0;while(left>0){const inRow=Math.min(left,Math.max(1,9-row*2));for(let i=0;i<inRow;i++){const x=200-(inRow-1)*15+i*30,y=116-row*22;out+=`<g class="tb" style="animation-delay:${k++*.02}s"><circle cx="${x}" cy="${y}" r="16" fill="url(#ball)"/><ellipse cx="${x-5}" cy="${y-6}" rx="5" ry="3" fill="#fff6d8" opacity=".7"/></g>`;}left-=inRow;row++;}
@@ -174,7 +174,7 @@ try{window.open(url,'_blank','noopener');}catch(err){}});}
 document.querySelectorAll('video.lv').forEach(v=>ioV.observe(v));}
 
 /* instagram grid */
-$('gal').innerHTML=((Z.grid&&Z.grid.length)?Z.grid:['zalabia-bowl','latte-flowers','mint-pour','karak','zalabia-caramel','latte-top']).map(i=>`<a href="${IG}" target="_blank" rel="noopener" aria-label="Open Zalabia House on Instagram"><img src="${M}${i}.webp${MV}" alt="" loading="lazy"><svg class="igi"><use href="#ig"/></svg></a>`).join('');
+if($('gal'))$('gal').innerHTML=((Z.grid&&Z.grid.length)?Z.grid:['zalabia-bowl','latte-flowers','mint-pour','karak','zalabia-caramel','latte-top']).map(i=>`<a href="${IG}" target="_blank" rel="noopener" aria-label="Open Zalabia House on Instagram"><img src="${M}${i}.webp${MV}" alt="" loading="lazy"><svg class="igi"><use href="#ig"/></svg></a>`).join('');
 
 /* reveal photos once, parallax, progress, nav */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
@@ -194,6 +194,7 @@ document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e
 if(fine&&!reduce){const c=$('cur');document.addEventListener('pointerover',e=>{c.classList.toggle('view',!!e.target.closest('.hs-card,.grid6 a,.mrow'));});}
 
 /* ---------- WebGL: 3D coffee beans ---------- */
+if($('gl')){
 const cv=$('gl');const hero=cv.parentElement;
 let gl=null;try{gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});}catch(e){}
 /* devices without a graphics chip draw WebGL on the CPU and stutter: they get the light SVG beans */
@@ -287,4 +288,5 @@ if(visible&&!reduce)requestAnimationFrame(frame);};
 requestAnimationFrame(frame);
 window.__beans=beans.length;
 }}
+}
 }

@@ -65,17 +65,18 @@ $zh_home = is_front_page() ? '' : home_url( '/' );
 
 <header class="top" id="top">
 <nav class="nav" aria-label="Main">
-<a class="brand" href="<?php echo esc_url( $zh_home ); ?>#home"><span class="lg logo"><?php echo zh_logo(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span><span><?php echo zh_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput -- static markup. ?></span></a>
-<ul>
-<li><a href="<?php echo esc_url( $zh_home ); ?>#menu">Menu</a></li>
-<?php if ( zh_has_shop() ) : ?><li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">Shop</a></li><?php endif; ?>
-<li><a href="<?php echo esc_url( $zh_home ); ?>#process">How it's made</a></li>
-<li><a href="<?php echo esc_url( $zh_home ); ?>#gallery">Gallery</a></li>
-<li><a href="<?php echo esc_url( $zh_home ); ?>#order">Party trays</a></li>
-<li><a href="<?php echo esc_url( $zh_home ); ?>#visit">Visit</a></li>
+<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><span class="lg logo"><?php echo zh_logo(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span><span><?php echo zh_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput -- static markup. ?></span></a>
+<ul id="zh-nav-list">
+<li><a href="<?php echo esc_url( zh_link( 'menu' ) ); ?>"<?php echo 'menu' === zh_section_page() ? ' aria-current="page"' : ''; ?>>Menu</a></li>
+<?php if ( zh_has_shop() ) : ?><li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"<?php echo ( function_exists( 'is_woocommerce' ) && ( is_shop() || is_product() || is_product_category() ) ) ? ' aria-current="page"' : ''; ?>>Shop</a></li><?php endif; ?>
+<li><a href="<?php echo esc_url( zh_link( 'about' ) ); ?>"<?php echo 'about' === zh_section_page() ? ' aria-current="page"' : ''; ?>>Our story</a></li>
+<li><a href="<?php echo esc_url( zh_link( 'gallery' ) ); ?>"<?php echo 'gallery' === zh_section_page() ? ' aria-current="page"' : ''; ?>>Gallery</a></li>
+<li><a href="<?php echo esc_url( zh_link( 'party-trays' ) ); ?>"<?php echo 'party-trays' === zh_section_page() ? ' aria-current="page"' : ''; ?>>Party trays</a></li>
+<li><a href="<?php echo esc_url( zh_link( 'contact' ) ); ?>"<?php echo 'contact' === zh_section_page() ? ' aria-current="page"' : ''; ?>>Contact</a></li>
 </ul>
 <span class="status" id="navStatus"><i></i><span></span></span>
 <?php echo zh_cart_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the function. ?>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="zh-nav-list" aria-label="Open menu"><span></span><span></span><span></span></button>
 <a class="btn b-copper mag" href="<?php echo esc_url( zh_has_shop() ? wc_get_page_permalink( 'shop' ) : $zh_home . '#order' ); ?>">Order now</a>
 </nav>
 </header>

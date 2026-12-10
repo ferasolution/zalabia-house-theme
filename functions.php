@@ -19,6 +19,7 @@ require ZH_DIR . '/inc/seo.php';
 require ZH_DIR . '/inc/security.php';
 require ZH_DIR . '/inc/performance.php';
 require ZH_DIR . '/inc/shop.php';
+require ZH_DIR . '/inc/sections.php';
 
 /**
  * Theme supports.
@@ -38,7 +39,7 @@ add_action( 'after_setup_theme', 'zh_setup' );
 function zh_assets() {
 	wp_enqueue_style( 'zh-main', ZH_URI . '/assets/css/main.css', array(), zh_asset_version( 'assets/css/main.css' ) );
 
-	if ( is_front_page() ) {
+	if ( is_front_page() || zh_section_page() ) {
 		wp_enqueue_script(
 			'zh-main',
 			ZH_URI . '/assets/js/main.js',
