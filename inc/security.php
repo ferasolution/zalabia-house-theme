@@ -2,8 +2,7 @@
 /**
  * Security hardening that does not need server access.
  *
- * Pages served from the SpeedyCache HTML cache skip PHP, so the same headers
- * are also set in .htaccess (see README).
+ * Security headers and blocked files live in .htaccess.
  *
  * @package zalabia-house
  */
@@ -15,24 +14,8 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
 	define( 'DISALLOW_FILE_EDIT', true );
 }
 
-/**
- * Browser security headers.
- */
-function zh_security_headers() {
-	if ( headers_sent() ) {
-		return;
-	}
-	header( 'X-Content-Type-Options: nosniff' );
-	header( 'X-Frame-Options: SAMEORIGIN' );
-	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
-	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()' );
-	if ( is_ssl() ) {
-		header( 'Strict-Transport-Security: max-age=31536000' );
-	}
-}
-add_action( 'send_headers', 'zh_security_headers' );
-add_action( 'login_init', 'zh_security_headers' );
-add_action( 'admin_init', 'zh_security_headers' );
+// Browser security headers are set in .htaccess (Zalabia House security block), so every
+// request gets them once, including pages served from the cache.
 
 // XML-RPC is only used by old apps and brute-force bots. The site does not need it.
 add_filter( 'xmlrpc_enabled', '__return_false' );
