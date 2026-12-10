@@ -190,7 +190,7 @@ function zh_front_head( $html ) {
 	$html  = preg_replace( '#(<title>.*?</title>)#s', '$1' . "\n" . '<meta name="description" content="' . $desc . '">', $html, 1 );
 	$html  = preg_replace( '#<meta (property|name)="(og:title|twitter:title)" content="[^"]*"#', '<meta $1="$2" content="' . esc_attr( $m['title'] ) . '"', $html );
 	$html  = preg_replace( '#<meta (property|name)="(og:description|twitter:description)" content="[^"]*"#', '<meta $1="$2" content="' . $desc . '"', $html );
-	$html  = str_replace( '<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', $html );
+	$html  = preg_replace( '#<meta name="twitter:card" content="summary"\s*/?>#', '<meta name="twitter:card" content="summary_large_image">', $html );
 	return $html;
 }
 
