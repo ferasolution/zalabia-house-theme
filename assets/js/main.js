@@ -46,7 +46,9 @@ requestAnimationFrame(tick);
 setTimeout(()=>{if(document.getElementById('loader')&&!L.classList.contains('done')){loaded=true;}},6000);}
 
 /* ---------- open status ---------- */
-{const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;const fmt=x=>{x=x%24;return x===0?'12 am':x===12?'12 pm':x>12?(x-12)+' pm':x+' am';};
+{/* use the shop's own time zone, not the visitor's */
+const tzNow=tz=>{try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h:(+p.hour%24)+(+p.minute)/60};}catch(e){return null;}};
+const local=new Date(),t=tzNow(Z.tz||'America/New_York')||{d:local.getDay(),h:local.getHours()+local.getMinutes()/60};const d=t.d,h=t.h;const fmt=x=>{x=x%24;return x===0?'12 am':x===12?'12 pm':x>12?(x-12)+' pm':x+' am';};
 const [o,c]=H[d];const open=h>=o&&h<c;const yo=H[(d+6)%7];const lateOpen=yo[1]>24&&h<yo[1]-24;
 const isOpen=open||lateOpen;
 const next=h<o?`Opens today at ${fmt(o)}`:`Opens ${DAYS[(d+1)%7]} at ${fmt(H[(d+1)%7][0])}`;

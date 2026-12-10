@@ -126,7 +126,17 @@ function zh_front_data() {
 		'trays'    => zh_trays(),
 		'hours'    => zh_hours(),
 		'discount' => max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) ),
+		'tz'       => zh_shop_timezone(),
 	);
+}
+
+/**
+ * Time zone used for the "Open now" status. Uses the WordPress time zone when it is
+ * a named zone (Settings > General), otherwise the shop's local zone in Maryland.
+ */
+function zh_shop_timezone() {
+	$tz = function_exists( 'wp_timezone_string' ) ? wp_timezone_string() : '';
+	return ( $tz && false !== strpos( $tz, '/' ) ) ? $tz : 'America/New_York';
 }
 
 /**
