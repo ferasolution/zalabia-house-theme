@@ -160,24 +160,49 @@ function zh_share_tags() {
 add_action( 'wp_head', 'zh_share_tags', 31 );
 
 /**
- * Larger share cards on X when the share image is used.
+ * Search result title and description for the front page.
+ *
+ * @return array
+ */
+function zh_front_meta() {
+	return apply_filters(
+		'zh_front_meta',
+		array(
+			'title' => 'Zalabia House | Fresh Zalabia, Arabic Coffee & Karak Tea',
+			'desc'  => 'Golden zalabia fried to order with warm syrup, plus Arabic coffee, lattes and karak tea. Order on WhatsApp or book a party tray for Eid and events.',
+		)
+	);
+}
+
+/**
+ * Front page head: proper title and description (the static "Home" page would
+ * otherwise be titled "Home"), and the large X share card.
  *
  * @param string $html Head HTML.
  * @return string
  */
-function zh_twitter_card_size( $html ) {
-	return str_replace( '<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', $html );
+function zh_front_head( $html ) {
+	$m     = zh_front_meta();
+	$title = esc_html( $m['title'] );
+	$desc  = esc_attr( $m['desc'] );
+	$html  = preg_replace( '#<title>.*?</title>#s', '<title>' . $title . '</title>', $html, 1 );
+	$html  = preg_replace( '#<meta name="description" content="[^"]*"\s*/?>\s*#', '', $html );
+	$html  = preg_replace( '#(<title>.*?</title>)#s', '$1' . "\n" . '<meta name="description" content="' . $desc . '">', $html, 1 );
+	$html  = preg_replace( '#<meta (property|name)="(og:title|twitter:title)" content="[^"]*"#', '<meta $1="$2" content="' . esc_attr( $m['title'] ) . '"', $html );
+	$html  = preg_replace( '#<meta (property|name)="(og:description|twitter:description)" content="[^"]*"#', '<meta $1="$2" content="' . $desc . '"', $html );
+	$html  = str_replace( '<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', $html );
+	return $html;
 }
 
 /**
- * Buffer the head so the small X card can be swapped for the large one.
+ * Buffer the front page head so it can be finished by zh_front_head().
  */
 function zh_head_buffer_start() {
 	if ( is_front_page() ) {
-		ob_start( 'zh_twitter_card_size' );
+		ob_start( 'zh_front_head' );
 	}
 }
-add_action( 'wp_head', 'zh_head_buffer_start', 0 );
+add_action( 'wp_head', 'zh_head_buffer_start', -1000 );
 
 /**
  * End of head buffer.
@@ -187,7 +212,7 @@ function zh_head_buffer_end() {
 		ob_end_flush();
 	}
 }
-add_action( 'wp_head', 'zh_head_buffer_end', 9999 );
+add_action( 'wp_head', 'zh_head_buffer_end', 99999 );
 
 /**
  * Author archives only list "admin": send them to the home page.
