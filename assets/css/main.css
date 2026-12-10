@@ -211,7 +211,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .pstage .st{opacity:0;transform:scale(.92);transition:opacity .6s var(--ease),transform .6s var(--ease);transform-origin:50% 60%}
 .pstage .st.on{opacity:1;transform:none}
 .pcount{position:absolute;left:24px;top:20px;font:700 15px Figtree,sans-serif;color:#d9bda4}
-.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:.35;transition:opacity .5s}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:.7;transition:opacity .5s}
 .step.on{opacity:1}
 .step .n{font:700 18px "Josefin Sans",sans-serif;color:var(--gold)}
 .step h3{font-size:clamp(28px,3vw,40px);color:#fff}
