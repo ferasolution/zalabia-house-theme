@@ -268,8 +268,8 @@ input[type=range]{width:100%;accent-color:var(--copper);min-height:32px}
 .rec span{color:var(--soft);font-size:15px}
 .rec .price{font-size:28px}
 .tsizes{display:flex;flex-wrap:wrap;gap:8px}
-form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
-form h3{font-size:26px}
+#orderForm{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+#orderForm h3{font-size:26px}
 .hint{color:var(--soft);font-size:15px;margin-top:-6px}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
 input:not([type=range]),select,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #e3cbb5;background:#fff;color:var(--ink);width:100%;min-height:50px}
@@ -405,7 +405,7 @@ a.mrow:hover h3{color:var(--copper)}
 .woocommerce ul.products li.product .woocommerce-loop-product__title{font:700 21px "Josefin Sans",sans-serif!important;color:var(--ink);padding:0 4px!important}
 .woocommerce ul.products li.product .price{color:var(--copper)!important;font:700 18px Figtree,sans-serif!important;padding:0 4px;margin:6px 0 14px!important}
 .woocommerce ul.products li.product .button{margin-top:auto!important}
-.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit,.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce input.button.alt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px!important;border-radius:999px!important;background:var(--copper)!important;color:#fff!important;font:700 16px Figtree,sans-serif!important;border:0!important;transition:background .2s}
+.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit,.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce input.button.alt{display:inline-flex!important;align-items:center;justify-content:center;line-height:1.1!important;text-align:center;min-height:48px;padding:0 24px!important;border-radius:999px!important;background:var(--copper)!important;color:#fff!important;font:700 16px Figtree,sans-serif!important;border:0!important;transition:background .2s}
 .woocommerce a.button:hover,.woocommerce button.button:hover,.woocommerce a.button.alt:hover,.woocommerce button.button.alt:hover{background:var(--copper2)!important}
 .woocommerce a.added_to_cart{display:block;margin-top:8px;color:var(--copper);font-weight:600;text-align:center}
 .woocommerce span.onsale{background:var(--gold);color:var(--ink);border-radius:999px;min-height:auto;line-height:1;padding:8px 12px;font-weight:700}
@@ -452,3 +452,12 @@ a.mrow:hover h3{color:var(--copper)}
 .select2-container--default .select2-selection--single .select2-selection__arrow{height:44px!important}
 @media(max-width:900px){.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.woocommerce div.product{grid-template-columns:1fr;gap:24px}.woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:18px!important}.woocommerce ul.products li.product{padding:8px 8px 14px!important;border-radius:18px}}
 @media(max-width:420px){.woocommerce ul.products li.product .button{font-size:14px!important;padding:0 12px!important}}
+.woocommerce ul.products li.product .button{width:100%}
+.woocommerce .woocommerce-ordering{display:none}
+.shop-cats{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.shop-cats a{text-decoration:none}
+.shop-intro{font-size:18px;color:var(--soft);max-width:40em;margin:-6px 0 18px}
+.woocommerce-cart .page-wrap h1,.woocommerce-checkout .page-wrap h1{margin-bottom:18px}
+.woocommerce-checkout .col2-set .col-1,.woocommerce-checkout .col2-set .col-2{float:none;width:100%}
+.woocommerce form .form-row{padding:0;margin:0 0 14px}
+.shop-cats .chip{display:inline-flex;align-items:center}

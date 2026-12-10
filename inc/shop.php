@@ -116,6 +116,46 @@ function zh_product_whatsapp() {
 add_action( 'woocommerce_single_product_summary', 'zh_product_whatsapp', 35 );
 
 /**
+ * Short intro and category chips above the product grid.
+ */
+function zh_shop_intro() {
+	if ( ! is_shop() && ! is_product_category() ) {
+		return;
+	}
+	echo '<p class="shop-intro">' . esc_html__( 'Fresh zalabia, kunafa, baklava and more. Order for pickup or local delivery, and pay when you get it.', 'zalabia-house' ) . '</p>';
+	$current = is_product_category() ? get_queried_object_id() : 0;
+	echo '<nav class="shop-cats" aria-label="' . esc_attr__( 'Product categories', 'zalabia-house' ) . '">';
+	printf( '<a class="chip" href="%s" aria-pressed="%s">%s</a>', esc_url( wc_get_page_permalink( 'shop' ) ), $current ? 'false' : 'true', esc_html__( 'Everything', 'zalabia-house' ) );
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => true,
+			'orderby'    => 'meta_value_num',
+			'meta_key'   => 'order', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+		)
+	);
+	if ( ! is_wp_error( $terms ) ) {
+		foreach ( $terms as $t ) {
+			printf( '<a class="chip" href="%s" aria-pressed="%s">%s</a>', esc_url( get_term_link( $t ) ), $current === $t->term_id ? 'true' : 'false', esc_html( $t->name ) );
+		}
+	}
+	echo '</nav>';
+}
+add_action( 'woocommerce_archive_description', 'zh_shop_intro', 20 );
+
+// Shop page title.
+add_filter(
+	'woocommerce_page_title',
+	function ( $title ) {
+		return is_shop() ? __( 'Order online', 'zalabia-house' ) : $title;
+	}
+);
+
+// Coupons are not used.
+add_filter( 'woocommerce_coupons_enabled', '__return_false' );
+
+/**
  * Cart link with item count for the header.
  *
  * @return string
