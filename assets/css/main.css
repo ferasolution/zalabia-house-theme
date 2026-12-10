@@ -1,3 +1,7 @@
+/* Self-hosted fonts (Latin), so no request goes to Google before the page can paint */
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/figtree.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/josefin-sans.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/cinzel-700.woff2) format("woff2")}
 /* VOICE a warm café with a cinematic 2026 finish: film in the hero, editorial photography, calm reading
    IDEA the Zalabia House card brought to life: real coffee, real zalabia, beans drifting in 3D over the footage
    PICTURE a looping film of zalabia in syrup, latte art, tea pouring and Turkish coffee, with WebGL beans on top

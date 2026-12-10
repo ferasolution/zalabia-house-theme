@@ -15,6 +15,9 @@ require ZH_DIR . '/inc/helpers.php';
 require ZH_DIR . '/inc/brand.php';
 require ZH_DIR . '/inc/menu-items.php';
 require ZH_DIR . '/inc/customizer.php';
+require ZH_DIR . '/inc/seo.php';
+require ZH_DIR . '/inc/security.php';
+require ZH_DIR . '/inc/performance.php';
 
 /**
  * Theme supports.
@@ -32,11 +35,19 @@ add_action( 'after_setup_theme', 'zh_setup' );
  * Styles and scripts.
  */
 function zh_assets() {
-	wp_enqueue_style( 'zh-fonts', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Josefin+Sans:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap', array(), null );
-	wp_enqueue_style( 'zh-main', ZH_URI . '/assets/css/main.css', array( 'zh-fonts' ), zh_asset_version( 'assets/css/main.css' ) );
+	wp_enqueue_style( 'zh-main', ZH_URI . '/assets/css/main.css', array(), zh_asset_version( 'assets/css/main.css' ) );
 
 	if ( is_front_page() ) {
-		wp_enqueue_script( 'zh-main', ZH_URI . '/assets/js/main.js', array(), zh_asset_version( 'assets/js/main.js' ), true );
+		wp_enqueue_script(
+			'zh-main',
+			ZH_URI . '/assets/js/main.js',
+			array(),
+			zh_asset_version( 'assets/js/main.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_add_inline_script( 'zh-main', 'window.ZH = ' . wp_json_encode( zh_front_data() ) . ';', 'before' );
 	}
 }
@@ -58,7 +69,10 @@ function zh_asset_version( $rel ) {
  */
 function zh_preload() {
 	if ( is_front_page() ) {
-		printf( '<link rel="preload" as="image" href="%s">' . "\n", esc_url( zh_opt( 'hero_poster' ) ) );
+		printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( zh_opt( 'hero_poster' ) ) );
+	}
+	foreach ( array( 'figtree', 'josefin-sans' ) as $zh_font ) {
+		printf( '<link rel="preload" as="font" type="font/woff2" href="%s" crossorigin>' . "\n", esc_url( ZH_URI . '/assets/fonts/' . $zh_font . '.woff2' ) );
 	}
 	echo '<meta name="theme-color" content="#2b140a">' . "\n";
 }
