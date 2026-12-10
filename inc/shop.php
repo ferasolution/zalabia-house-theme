@@ -199,6 +199,9 @@ function zh_product_art( $product, $cat ) {
 	if ( $set && array_key_exists( $set, zh_menu_arts() ) ) {
 		return $set;
 	}
+	if ( ! in_array( $cat, array( 'zalabia', 'drinks' ), true ) ) {
+		return ''; // Only zalabia and drinks take part in the pair builder.
+	}
 	$slug = $product->get_slug();
 	$map  = array(
 		'chocolate' => 'choc',
