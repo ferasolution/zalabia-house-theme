@@ -168,7 +168,7 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 <span class="label">Instagram</span>
 <h2>Follow on Instagram</h2>
 <a class="handle ig-link" href="#" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><?php echo esc_html( $zh_ig_handle ); ?></a>
-<p class="sub">New toppings, daily specials and what is coming out of the fryer. On the live site this grid shows the latest posts automatically.</p>
+<p class="sub">New toppings, daily specials and what is coming out of the fryer. Follow along so you never miss a fresh batch.</p>
 <div class="ctas"><a class="btn b-copper mag ig-link" href="#" target="_blank" rel="noopener">Follow <?php echo esc_html( $zh_ig_handle ); ?></a></div>
 </div>
 <div class="grid6" id="gal"></div>
