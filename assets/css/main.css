@@ -33,13 +33,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .b-copper{background:var(--copper);color:#fff}.b-copper:hover{background:var(--copper2)}
 .b-line{border-color:var(--ink);color:var(--ink);background:transparent}
 .b-glass{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(8px)}
-.b-wa{background:#1f9d55;color:#fff}.b-wa:hover{background:#188548}
+.b-wa{background:#177f43;color:#fff}.b-wa:hover{background:#188548}
 .b-gold{background:var(--gold);color:var(--esp)}
 .price{font:700 20px "Josefin Sans",sans-serif;white-space:nowrap;color:var(--copper)}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #e3cbb5;background:#fff;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .chip:hover{border-color:var(--copper)}
 .chip[aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#fff}
-.chip small{font-weight:500;opacity:.85;margin-left:6px}
+.chip small{font-weight:600;margin-left:6px}
 .zh{text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;font-weight:inherit}
 .zh .s{font-size:.7em;letter-spacing:.06em}
 .ph{position:relative;overflow:hidden;background:var(--latte)}
@@ -93,7 +93,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .nav ul a{display:block;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;transition:background .2s}
 .nav ul a:hover{background:var(--crema)}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
-.status i{width:9px;height:9px;border-radius:50%;background:#1f9d55;animation:ping 2s infinite}
+.status i{width:9px;height:9px;border-radius:50%;background:#177f43;animation:ping 2s infinite}
 .status.closed i{background:#c0392b;animation:none}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,157,85,.5)}70%{box-shadow:0 0 0 8px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
 .nav .btn{min-height:46px;padding:0 20px}
@@ -169,9 +169,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .t-fry h3{font-size:clamp(30px,3.4vw,46px);color:#fff}
 .t-open{background:#fff}
 .t-open .big{font:700 30px "Josefin Sans",sans-serif}
-.t-open .big.on{color:#1f9d55}.t-open .big.off{color:#c0392b}
-.t-wa{background:#1f9d55;color:#fff;border:0}
-.t-wa p{color:#d7f2e2}
+.t-open .big.on{color:#177f43}.t-open .big.off{color:#c0392b}
+.t-wa{background:#177f43;color:#fff;border:0}
+.t-wa p{color:#eaf8ef}
 .t-wa .num{font:700 26px "Josefin Sans",sans-serif;white-space:nowrap}
 .t-pair{justify-content:flex-end}
 .t-ig{background:#fff}
@@ -326,7 +326,7 @@ footer nav a{text-decoration:none;font-weight:600}
 .giant:hover{-webkit-text-stroke-color:var(--copper)}
 .giant .s{font-size:.62em}
 footer .base{max-width:1240px;margin:18px auto 0;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transform:scale(0);transition:transform .5s var(--spring) .8s}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#177f43;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transform:scale(0);transition:transform .5s var(--spring) .8s}
 .ready .wa-float{transform:scale(1)}
 .wa-float svg{width:30px;height:30px}
 
