@@ -54,15 +54,20 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 <section class="band sig" id="signature">
 <div class="wrap">
 <div class="pics">
-<div class="ph rv p1"><span class="tagp">House favourite</span><img src="<?php echo esc_url( zh_media( 'zalabia-bowl.webp' ) ); ?>" alt="A bowl of golden, freshly fried zalabia" width="1000" height="1250" loading="lazy" decoding="async"></div>
-<div class="ph rv p2 par" data-speed="-0.08"><img src="<?php echo esc_url( zh_media( 'honey.webp' ) ); ?>" alt="Syrup being drizzled from a dipper" width="1000" height="1250" loading="lazy" decoding="async"></div>
+<div class="ph rv p1"><span class="tagp">House favourite</span><img src="<?php echo esc_url( zh_media( 'real-classic-zalabia.webp' ) ); ?>" alt="A box of Zalabia House zalabia in syrup with crushed pistachio" width="900" height="900" loading="lazy" decoding="async"></div>
+<div class="ph rv p2 par" data-speed="-0.08"><img src="<?php echo esc_url( zh_media( 'real-zalabia-trio.webp' ) ); ?>" alt="Zalabia three ways: chocolate with sprinkles, pistachio cream and powdered sugar" width="1000" height="1250" loading="lazy" decoding="async"></div>
 </div>
 <div>
 <span class="label">Our signature</span>
 <h2>Classic zalabia, the way it is meant to be</h2>
 <p class="sub">A light yeast dough, fried to order until deep gold, then dipped straight into warm syrup. Crisp outside, soft and airy inside, and best eaten in the first five minutes.</p>
 <div class="ingr"><span>Fried to order</span><span>Warm syrup</span><span>Soft and airy inside</span><span>Halal ingredients</span></div>
-<div class="sigrow"><span class="price">$6.99</span><a class="btn b-copper mag" id="sigBtn" href="#" target="_blank" rel="noopener">Order a box</a><a class="btn b-line mag" href="#pair">Pair it with coffee</a></div>
+<?php
+$zh_sig       = ( zh_has_shop() && function_exists( 'wc_get_product_id_by_sku' ) ) ? get_page_by_path( 'classic-zalabia', OBJECT, 'product' ) : null;
+$zh_sig_prod  = $zh_sig ? wc_get_product( $zh_sig->ID ) : null;
+$zh_sig_price = $zh_sig_prod ? '$' . number_format( (float) $zh_sig_prod->get_price(), 2 ) : '$6.99';
+?>
+<div class="sigrow"><span class="price"><?php echo esc_html( $zh_sig_price ); ?></span><?php if ( $zh_sig_prod ) : ?><a class="btn b-copper mag" href="<?php echo esc_url( get_permalink( $zh_sig_prod->get_id() ) ); ?>">Order a box</a><?php else : ?><a class="btn b-copper mag" id="sigBtn" href="#" target="_blank" rel="noopener">Order a box</a><?php endif; ?><a class="btn b-line mag" href="#pair">Pair it with a drink</a></div>
 </div>
 </div>
 </section>
@@ -71,7 +76,7 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 <div class="wrap">
 <div class="head"><h2>Why people keep coming back to Zalabia House</h2><p class="sub">Small things done properly: hot zalabia, a real cup of coffee, and ordering that takes one message.</p></div>
 <div class="bento">
-<article class="tile dark t-fry"><div class="bgimg"><video class="lv" muted loop playsinline preload="none" poster="<?php echo esc_url( zh_media( 'fry-poster.webp' ) ); ?>" data-src="<?php echo esc_url( zh_media( 'fry.mp4' ) ); ?>" aria-hidden="true"></video></div>
+<article class="tile dark t-fry"><div class="bgimg"><video class="lv" muted loop playsinline preload="none" poster="<?php echo esc_url( zh_media( 'real-zalabia-poster.webp' ) ); ?>" data-src="<?php echo esc_url( zh_media( 'real-zalabia.mp4' ) ); ?>" aria-hidden="true"></video></div>
 <div><h3>Fried to order, every single time</h3><p style="margin-top:10px;max-width:30em">Nothing waits under a heat lamp. Your zalabia goes into the oil when you order and reaches you crisp outside, soft and airy inside.</p></div></article>
 <article class="tile t-open"><p>Right now</p><div><div class="big" id="openBig"></div><p id="openSub"></p></div><a class="more" href="#visit">See all hours</a></article>
 <article class="tile t-wa"><p>Order ahead</p><div><div class="num"><?php echo esc_html( $zh_wa_display ); ?></div><p>Message us on WhatsApp at least 24 hours ahead and we will have it ready.</p></div><a class="more wa-order" href="#" target="_blank" rel="noopener">Start a chat</a></article>
@@ -84,9 +89,10 @@ $zh_disc       = max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) );
 
 <section class="band" id="menu" style="padding-top:0">
 <div class="wrap">
-<div class="head"><div><span class="label">The menu</span><h2>Something sweet, something warm</h2></div><p class="sub">Every zalabia order is fried fresh. Hover a dish to see it, or pick a category.</p></div>
+<div class="head"><div><span class="label">The menu</span><h2>Something sweet, something warm</h2></div><p class="sub">Every zalabia order is fried fresh. Pick a category, then tap a dish to order it.</p></div>
 <div class="mtabs" id="mtabs" role="group" aria-label="Menu categories"></div>
 <div class="mlist" id="mlist"></div>
+<?php if ( zh_has_shop() ) : ?><p class="shop-cta"><a class="btn b-copper" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">Order online</a></p><?php endif; ?>
 </div>
 </section>
 

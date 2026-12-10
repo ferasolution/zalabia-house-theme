@@ -10,8 +10,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(pointer:fine)').matches;
 const M=Z.media||'';const MV=Z.mv?'?v='+Z.mv:'';
 /* menu items come from WP Admin > Menu items: a = drawing key for the pair builder, img = photo URL */
-const menu=(Z.menu||[]).map(i=>({...i,a:[['syrup','choc','pista','lotus','cinn','cream'].includes(i.a)?'plate':'cup',i.a]}));
-const cats=[['all','Everything'],['sweet','Zalabia and desserts'],['coffee','Coffee'],['tea','Tea']].filter(([id])=>id==='all'||menu.some(m=>m.c===id));
+const PLATE=['syrup','choc','pista','lotus','cinn','cream'],CUP=['latte','esp','arabic','ice','karak','mint'];
+const menu=(Z.menu||[]).map(i=>({...i,a:[PLATE.includes(i.a)?'plate':CUP.includes(i.a)?'cup':'',i.a]}));
+const cats=[['all','Everything'],...(Z.cats||[['sweet','Zalabia and desserts'],['coffee','Coffee'],['tea','Tea']])].filter(([id])=>id==='all'||menu.some(m=>m.c===id));
 const trays=Z.trays&&Z.trays.length?Z.trays:[{n:'Box of 12',pc:12,s:[1,3],p:6.99}];
 const H=Z.hours&&Z.hours.length===7?Z.hours:[[12,22],[14,22],[14,22],[14,22],[14,22],[14,24],[12,24]];
 const DISC=Z.discount==null?10:Z.discount;
@@ -20,7 +21,7 @@ const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturda
 document.querySelectorAll('.wa-link').forEach(a=>a.href=wa());
 document.querySelectorAll('.wa-order').forEach(a=>a.href=wa("Hi Zalabia House, I'd like to place an order"));
 document.querySelectorAll('.ig-link').forEach(a=>a.href=IG);
-$('sigBtn').href=wa("Hi Zalabia House, I'd like a box of classic zalabia.");
+if($('sigBtn'))$('sigBtn').href=wa("Hi Zalabia House, I'd like a box of classic zalabia.");
 
 /* ZH wordmark: wrap every "Zalabia House" in visible text */
 const ZH='<span class="zh">Z<span class="s">alabia</span> H<span class="s">ouse</span></span>';
@@ -99,7 +100,7 @@ $('row1').innerHTML=r1+r1;$('row2').innerHTML=r2+r2+r2;}
 
 /* menu list with floating photo preview */
 {const list=$('mlist'),tabs=$('mtabs'),fl=$('floatimg'),fs=$('floatsrc');let cur='all';
-const render=()=>{list.innerHTML=menu.filter(i=>cur==='all'||i.c===cur).map((i,k)=>`<article class="mrow" data-img="${esc(i.img)}" style="animation-delay:${k*.04}s"><div class="th"><img src="${esc(i.img)}" alt="" loading="lazy"></div><div><h3>${esc(i.n)}${i.t?`<span class="tag">${esc(i.t)}</span>`:''}</h3><p>${esc(i.d)}</p></div><span class="price">${money(i.p)}</span></article>`).join('');
+const render=()=>{list.innerHTML=menu.filter(i=>cur==='all'||i.c===cur).map((i,k)=>`<${i.url?'a':'article'} class="mrow"${i.url?` href="${esc(i.url)}"`:''} data-img="${esc(i.img)}" style="animation-delay:${k*.04}s"><div class="th"><img src="${esc(i.img)}" alt="" loading="lazy"></div><div><h3>${esc(i.n)}${i.t?`<span class="tag">${esc(i.t)}</span>`:''}</h3><p>${esc(i.d)}</p></div><span class="price">${money(i.p)}</span></${i.url?'a':'article'}>`).join('');
 tabs.innerHTML=cats.map(([id,l])=>`<button type="button" class="chip" data-c="${id}" aria-pressed="${cur===id}">${l}<small>${id==='all'?menu.length:menu.filter(m=>m.c===id).length}</small></button>`).join('');};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;render();});render();
 if(fine&&!reduce){let fx=0,fy=0,tx=0,ty=0,raf=0;const loop=()=>{fx+=(tx-fx)*.15;fy+=(ty-fy)*.15;fl.style.left=fx+'px';fl.style.top=fy+'px';raf=requestAnimationFrame(loop);};
@@ -125,7 +126,7 @@ steps.forEach(s=>ioS.observe(s));}
 
 /* sideways gallery: vertical scroll drives the track */
 {const sec=$('gallery'),track=$('hsTrack'),count=$('hsCount');
-const cards=[['latte-top','Spanish latte','Our best seller',1],['zalabia-bowl','Zalabia in syrup','Fresh from the fryer'],['v:latte-pour','Latte art','Poured by hand, every cup',1],['mint-set','Moroccan mint tea','Poured the traditional way'],['v:arabic-tea','Tea, the old way','Slow pours and good company',1],['karak','Karak chai','Slow-cooked with saffron'],['latte-flowers','Coffee for two','Order one for a friend'],['beans-wide','Fresh beans','Roasted for us',1]];
+const cards=(Z.gallery&&Z.gallery.length)?Z.gallery:[['latte-top','Spanish latte','Our best seller',1],['zalabia-bowl','Zalabia in syrup','Fresh from the fryer']];
 track.innerHTML=cards.map(([img,b,s,w])=>{const v=img.startsWith('v:'),n=img.replace('v:','');const media=v?`<span class="live">Video</span><video class="lv" muted loop playsinline preload="none" poster="${M}${n}-poster.webp${MV}" data-src="${M}${n}.mp4${MV}" aria-label="${b}"></video>`:`<img src="${M}${n}.webp${MV}" alt="${b}" loading="lazy">`;return `<figure class="hs-card${w?' wide':''}" style="margin:0"><div class="ph">${media}</div><figcaption><b>${b}</b><br><span>${s}</span></figcaption></figure>`;}).join('');
 let dist=0;const size=()=>{dist=Math.max(0,track.scrollWidth-innerWidth);sec.style.height=(innerHeight+dist)+'px';};
 const roH=new ResizeObserver(size);roH.observe(track);size();
@@ -173,7 +174,7 @@ try{window.open(url,'_blank','noopener');}catch(err){}});}
 document.querySelectorAll('video.lv').forEach(v=>ioV.observe(v));}
 
 /* instagram grid */
-$('gal').innerHTML=['zalabia-bowl','latte-flowers','mint-pour','karak','zalabia-caramel','latte-top'].map(i=>`<a href="${IG}" target="_blank" rel="noopener" aria-label="Open Zalabia House on Instagram"><img src="${M}${i}.webp${MV}" alt="" loading="lazy"><svg class="igi"><use href="#ig"/></svg></a>`).join('');
+$('gal').innerHTML=((Z.grid&&Z.grid.length)?Z.grid:['zalabia-bowl','latte-flowers','mint-pour','karak','zalabia-caramel','latte-top']).map(i=>`<a href="${IG}" target="_blank" rel="noopener" aria-label="Open Zalabia House on Instagram"><img src="${M}${i}.webp${MV}" alt="" loading="lazy"><svg class="igi"><use href="#ig"/></svg></a>`).join('');
 
 /* reveal photos once, parallax, progress, nav */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});

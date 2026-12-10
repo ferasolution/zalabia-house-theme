@@ -68,14 +68,15 @@ $zh_home = is_front_page() ? '' : home_url( '/' );
 <a class="brand" href="<?php echo esc_url( $zh_home ); ?>#home"><span class="lg logo"><?php echo zh_logo(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span><span><?php echo zh_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput -- static markup. ?></span></a>
 <ul>
 <li><a href="<?php echo esc_url( $zh_home ); ?>#menu">Menu</a></li>
+<?php if ( zh_has_shop() ) : ?><li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">Shop</a></li><?php endif; ?>
 <li><a href="<?php echo esc_url( $zh_home ); ?>#process">How it's made</a></li>
 <li><a href="<?php echo esc_url( $zh_home ); ?>#gallery">Gallery</a></li>
-<li><a href="<?php echo esc_url( $zh_home ); ?>#pair">Build a pair</a></li>
 <li><a href="<?php echo esc_url( $zh_home ); ?>#order">Party trays</a></li>
 <li><a href="<?php echo esc_url( $zh_home ); ?>#visit">Visit</a></li>
 </ul>
 <span class="status" id="navStatus"><i></i><span></span></span>
-<a class="btn b-copper mag" href="<?php echo esc_url( $zh_home ); ?>#order">Order now</a>
+<?php echo zh_cart_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the function. ?>
+<a class="btn b-copper mag" href="<?php echo esc_url( zh_has_shop() ? wc_get_page_permalink( 'shop' ) : $zh_home . '#order' ); ?>">Order now</a>
 </nav>
 </header>
 

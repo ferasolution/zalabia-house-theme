@@ -18,6 +18,7 @@ require ZH_DIR . '/inc/customizer.php';
 require ZH_DIR . '/inc/seo.php';
 require ZH_DIR . '/inc/security.php';
 require ZH_DIR . '/inc/performance.php';
+require ZH_DIR . '/inc/shop.php';
 
 /**
  * Theme supports.

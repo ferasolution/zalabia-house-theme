@@ -127,6 +127,10 @@ function zh_front_data() {
 		'hours'    => zh_hours(),
 		'discount' => max( 0, min( 50, (int) zh_opt( 'pair_discount' ) ) ),
 		'tz'       => zh_shop_timezone(),
+		'cats'     => zh_front_categories(),
+		'gallery'  => zh_gallery_cards(),
+		'grid'     => zh_instagram_grid(),
+		'shop'     => zh_has_shop() ? esc_url_raw( wc_get_page_permalink( 'shop' ) ) : '',
 	);
 }
 
@@ -165,4 +169,48 @@ function zh_media_ver() {
  */
 function zh_media( $file ) {
 	return ZH_URI . '/assets/media/' . $file . '?v=' . zh_media_ver();
+}
+
+/**
+ * Menu tabs for the home page: product categories when the shop is on.
+ *
+ * @return array List of [slug, label].
+ */
+function zh_front_categories() {
+	$cats = ( zh_has_shop() && zh_shop_categories() ) ? zh_shop_categories() : zh_menu_categories();
+	$out  = array();
+	foreach ( $cats as $slug => $label ) {
+		$out[] = array( $slug, wp_strip_all_tags( $label ) );
+	}
+	return $out;
+}
+
+/**
+ * Sideways gallery: photo or video (v:), title, caption, wide card.
+ *
+ * @return array
+ */
+function zh_gallery_cards() {
+	return apply_filters(
+		'zh_gallery_cards',
+		array(
+			array( 'real-kunafa-round', 'Kunafa', 'Golden on top, sweet cheese inside', 1 ),
+			array( 'real-dubai-strawberry-cup', 'Dubai strawberry cup', 'Kunafa, pistachio and chocolate', 0 ),
+			array( 'v:real-kunafa-cut', 'Cut from the tray', 'Fresh kunafa, served warm', 1 ),
+			array( 'real-baklava-pistachio-tray', 'Pistachio baklava', 'By the dozen or by the tray', 0 ),
+			array( 'v:real-stall', 'At our stall', 'Find us at local markets and events', 1 ),
+			array( 'real-sambosa', 'Sambosa', 'Golden and savory', 0 ),
+			array( 'real-dubai-kunafa-pie', 'Dubai chocolate kunafa pie', 'Pistachio cream under a chocolate top', 0 ),
+			array( 'real-event-table', 'Party spread', 'Kunafa, baklava and more for your guests', 1 ),
+		)
+	);
+}
+
+/**
+ * Instagram grid photos.
+ *
+ * @return array
+ */
+function zh_instagram_grid() {
+	return apply_filters( 'zh_instagram_grid', array( 'real-classic-zalabia', 'real-kunafa-slice', 'real-chocolate-zalabia', 'real-baklava-rolls', 'real-fruit-salad', 'real-karak-chai' ) );
 }

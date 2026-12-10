@@ -26,17 +26,18 @@ add_action( 'init', 'zh_disable_emoji' );
  * The theme does not use the block editor on the front end: skip its CSS.
  */
 function zh_dequeue_unused() {
-	if ( is_admin() ) {
+	if ( is_admin() || ! is_front_page() ) {
 		return;
+	}
+	// The shop styles are not used on the home page either.
+	foreach ( array( 'woocommerce-general', 'woocommerce-layout', 'woocommerce-smallscreen', 'wc-blocks-style' ) as $handle ) {
+		wp_dequeue_style( $handle );
 	}
 	foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles' ) as $handle ) {
 		wp_dequeue_style( $handle );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'zh_dequeue_unused', 100 );
-remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
-remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
-remove_action( 'wp_body_open', 'wp_global_styles_render_svg_filters' );
 
 // Feeds of an empty blog, oEmbed discovery and the REST link add requests and nothing else.
 remove_action( 'wp_head', 'feed_links', 2 );

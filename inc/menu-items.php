@@ -236,6 +236,12 @@ add_action( 'after_switch_theme', 'zh_seed_menu' );
  * @return array
  */
 function zh_menu_data() {
+	if ( zh_has_shop() ) {
+		$shop = zh_shop_menu_data();
+		if ( $shop ) {
+			return $shop;
+		}
+	}
 	$posts = get_posts(
 		array(
 			'post_type'   => 'zh_menu_item',
