@@ -100,7 +100,7 @@ $('row1').innerHTML=r1+r1;$('row2').innerHTML=r2+r2+r2;}
 
 /* menu list with floating photo preview */
 if($('mlist')){const list=$('mlist'),tabs=$('mtabs'),fl=$('floatimg'),fs=$('floatsrc');let cur='all';
-const render=()=>{list.innerHTML=menu.filter(i=>cur==='all'||i.c===cur).map((i,k)=>`<${i.url?'a':'article'} class="mrow"${i.url?` href="${esc(i.url)}"`:''} data-img="${esc(i.img)}" style="animation-delay:${k*.04}s"><div class="th"><img src="${esc(i.img)}" alt="" loading="lazy"></div><div><h3>${esc(i.n)}${i.t?`<span class="tag">${esc(i.t)}</span>`:''}</h3><p>${esc(i.d)}</p></div><span class="price">${money(i.p)}</span></${i.url?'a':'article'}>`).join('');
+const render=()=>{list.innerHTML=menu.filter(i=>cur==='all'||i.c===cur).map((i,k)=>`<${i.url?'a':'article'} class="mrow"${i.url?` href="${esc(i.url)}"`:''} data-img="${esc(i.img)}" style="animation-delay:${k*.04}s"><div class="th"><img src="${esc(i.img)}" alt="" loading="lazy"></div><div><h3>${esc(i.n)}${i.t?`<span class="tag">${esc(i.t)}</span>`:''}</h3><p>${esc(i.d)}</p></div><span class="price">${i.pf?'<small>from</small> ':''}${money(i.p)}</span></${i.url?'a':'article'}>`).join('');
 tabs.innerHTML=cats.map(([id,l])=>`<button type="button" class="chip" data-c="${id}" aria-pressed="${cur===id}">${l}<small>${id==='all'?menu.length:menu.filter(m=>m.c===id).length}</small></button>`).join('');};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;render();});render();
 if(fine&&!reduce){let fx=0,fy=0,tx=0,ty=0,raf=0;const loop=()=>{fx+=(tx-fx)*.15;fy+=(ty-fy)*.15;fl.style.left=fx+'px';fl.style.top=fy+'px';raf=requestAnimationFrame(loop);};
@@ -153,8 +153,8 @@ const tray=pc=>{const n=Math.min(26,Math.max(5,Math.round(pc/6)));let out='',row
 return `<ellipse cx="200" cy="146" rx="180" ry="20" fill="#2e160b" opacity=".1"/><ellipse cx="200" cy="136" rx="176" ry="28" fill="#fff" stroke="#eedfd2" stroke-width="2"/>`+out;};
 let lastPc=0;
 const upd=()=>{const n=+g.value,r=pick(n);$('gOut').textContent=n;const t=trays.find(x=>x.n===chosen)||r;
-$('recName').textContent=t.n;$('recInfo').textContent=`About ${t.pc} pieces, serves ${t.s[0]} to ${t.s[1]}`;$('recPrice').textContent=money(t.p);
-if(t.pc!==lastPc){$('trayArt').innerHTML=tray(t.pc);lastPc=t.pc;}
+$('recName').textContent=t.n;$('recInfo').textContent=t.pc?`About ${t.pc} pieces, serves ${t.s[0]} to ${t.s[1]}`:`Serves ${t.s[0]} to ${t.s[1]} people`;$('recPrice').textContent=money(t.p);
+const tpc=t.pc||t.s[1]*5;if(tpc!==lastPc){$('trayArt').innerHTML=tray(tpc);lastPc=tpc;}
 sel.value=t.n;
 $('tsizes').innerHTML=trays.map(x=>`<button type="button" class="chip" data-n="${esc(x.n)}" aria-pressed="${x===t}">${esc(x.n)}<small>${money(x.p)}</small></button>`).join('');};
 g.addEventListener('input',()=>{chosen='';upd();});

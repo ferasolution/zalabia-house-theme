@@ -18,7 +18,7 @@ extract( zh_section_vars() ); // phpcs:ignore WordPress.PHP.DontExtract.extract_
 <article class="tile t-wa"><p>Order ahead</p><div><div class="num"><?php echo esc_html( $zh_wa_display ); ?></div><p>Message us on WhatsApp at least 24 hours ahead and we will have it ready.</p></div><a class="more wa-order" href="#" target="_blank" rel="noopener">Start a chat</a></article>
 <article class="tile dark t-pair"><div class="bgimg"><img src="<?php echo esc_url( zh_media( 'latte-table.webp' ) ); ?>" alt="" width="1000" height="1250" loading="lazy" decoding="async"></div><h3>Pair and save <?php echo esc_html( $zh_disc ); ?>%</h3><p>Any zalabia with any drink.</p><a class="more" href="<?php echo esc_url( zh_link( 'menu', 'pair' ) ); ?>">Build your pair</a></article>
 <article class="tile t-ig"><h3><?php echo esc_html( $zh_ig_handle ); ?></h3><p>Daily specials and fresh batches.</p><a class="more ig-link" href="#" target="_blank" rel="noopener">Follow us</a></article>
-<article class="tile t-tray"><div style="flex:1"><h3>Party trays for Eid, weddings and office days</h3><p style="margin-top:8px">Syrup on the side so it stays crisp. Feeds 4 to 40 people.</p><a class="more" href="<?php echo esc_url( zh_link( 'party-trays' ) ); ?>" style="margin-top:14px">Plan a tray</a></div><div class="from">from $39</div></article>
+<article class="tile t-tray"><div style="flex:1"><h3>Party trays for Eid, weddings and office days</h3><p style="margin-top:8px">Syrup on the side so it stays crisp. Feeds 4 to 40 people.</p><a class="more" href="<?php echo esc_url( zh_link( 'party-trays' ) ); ?>" style="margin-top:14px">Plan a tray</a></div><div class="from">from <?php echo esc_html( zh_tray_from() ); ?></div></article>
 </div>
 </div>
 </section>

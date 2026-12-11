@@ -16,8 +16,8 @@ function zh_defaults() {
 	$media = ZH_URI . '/assets/media/';
 	$ver   = '?v=' . zh_media_ver();
 	return array(
-		'whatsapp'         => '15550102468',
-		'whatsapp_display' => '(555) 010-2468',
+		'whatsapp'         => '14433336483',
+		'whatsapp_display' => '(443) 333-6483',
 		'instagram'        => 'https://www.instagram.com/zalabia.house',
 		'hero_video'       => $media . 'hero.mp4' . $ver,
 		'hero_poster'      => $media . 'hero-poster.webp' . $ver,
@@ -29,7 +29,7 @@ function zh_defaults() {
 		'hours_4'          => '14-22',
 		'hours_5'          => '14-24',
 		'hours_6'          => '12-24',
-		'trays'            => "Box of 12 | 12 | 1 | 3 | 6.99\nSmall tray | 40 | 4 | 10 | 39\nMedium tray | 80 | 11 | 20 | 69\nLarge tray | 150 | 21 | 40 | 119",
+		'trays'            => "Zalabia, serves 6 | 0 | 1 | 6 | 25\nZalabia, serves 10 | 0 | 7 | 10 | 40\nZalabia, serves 20 | 0 | 11 | 20 | 80\nZalabia, serves 40 | 0 | 21 | 40 | 160",
 		'address'          => '',
 		'map_url'          => '',
 	);

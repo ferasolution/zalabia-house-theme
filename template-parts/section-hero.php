@@ -31,7 +31,7 @@ extract( zh_section_vars() ); // phpcs:ignore WordPress.PHP.DontExtract.extract_
 <a href="<?php echo esc_url( zh_link( 'contact' ) ); ?>"><small>Right now</small><b><i id="hbDot"></i><span id="hbOpen"></span></b></a>
 <a class="wa-link" href="#" target="_blank" rel="noopener"><small>WhatsApp orders</small><b><?php echo esc_html( $zh_wa_display ); ?></b></a>
 <a class="ig-link" href="#" target="_blank" rel="noopener"><small>Instagram</small><b><?php echo esc_html( $zh_ig_handle ); ?></b></a>
-<a href="<?php echo esc_url( zh_link( 'party-trays' ) ); ?>"><small>Party trays</small><b>From $39</b></a>
+<a href="<?php echo esc_url( zh_link( 'party-trays' ) ); ?>"><small>Party trays</small><b>From <?php echo esc_html( zh_tray_from() ); ?></b></a>
 </div>
 </div>
 </section>

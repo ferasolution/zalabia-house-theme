@@ -20,6 +20,7 @@ require ZH_DIR . '/inc/security.php';
 require ZH_DIR . '/inc/performance.php';
 require ZH_DIR . '/inc/shop.php';
 require ZH_DIR . '/inc/sections.php';
+require ZH_DIR . '/inc/catalog.php';
 
 /**
  * Theme supports.

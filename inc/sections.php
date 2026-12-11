@@ -164,7 +164,9 @@ function zh_product_card( $product ) {
 			<p><?php echo esc_html( wp_strip_all_tags( $product->get_short_description() ) ); ?></p>
 			<div class="prow">
 				<span class="price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
-				<?php if ( $product->is_purchasable() && $product->is_in_stock() ) : ?>
+				<?php if ( $product->is_type( 'variable' ) ) : ?>
+					<a class="btn b-copper" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Choose size', 'zalabia-house' ); ?></a>
+				<?php elseif ( $product->is_purchasable() && $product->is_in_stock() ) : ?>
 					<a class="btn b-copper add_to_cart_button ajax_add_to_cart" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" data-quantity="1" rel="nofollow" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product */ __( 'Add %s to your cart', 'zalabia-house' ), $product->get_name() ) ); ?>"><?php esc_html_e( 'Add to cart', 'zalabia-house' ); ?></a>
 				<?php endif; ?>
 			</div>
@@ -296,3 +298,26 @@ function zh_seed_pages() {
 	}
 }
 add_action( 'admin_init', 'zh_seed_pages' );
+
+/**
+ * Lowest party tray price, for the "from" labels.
+ *
+ * @return string Price text like "$25", or a fallback.
+ */
+function zh_tray_from() {
+	$min = 0;
+	foreach ( zh_card_products( 'party-trays', 20 ) as $p ) {
+		$v = (float) ( $p->is_type( 'variable' ) ? $p->get_variation_price( 'min' ) : $p->get_price() );
+		if ( $v > 0 && ( ! $min || $v < $min ) ) {
+			$min = $v;
+		}
+	}
+	if ( ! $min ) {
+		foreach ( zh_trays() as $t ) {
+			if ( $t['p'] > 0 && ( ! $min || $t['p'] < $min ) ) {
+				$min = $t['p'];
+			}
+		}
+	}
+	return '$' . rtrim( rtrim( number_format( $min, 2, '.', '' ), '0' ), '.' );
+}

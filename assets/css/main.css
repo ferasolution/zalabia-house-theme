@@ -524,3 +524,13 @@ footer .base .legal a{color:var(--soft)}
 .nav .btn.b-copper{padding:0 16px}
 }
 @media(max-width:420px){.nav .btn.b-copper{display:none}}
+.mrow .price small{font:600 13px Figtree,sans-serif;color:var(--soft);margin-right:2px}
+.woocommerce div.product form.variations_form{display:block}
+.woocommerce div.product form.cart table.variations{margin-bottom:14px;border:0}
+.woocommerce div.product form.cart table.variations th,.woocommerce div.product form.cart table.variations td{display:block;padding:0;border:0;text-align:left;line-height:1.4}
+.woocommerce div.product form.cart table.variations th label{font-weight:700;font-size:15px}
+.woocommerce div.product form.cart table.variations select{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:600 16px Figtree,sans-serif;color:var(--ink);background:#fff;margin-top:6px}
+.woocommerce div.product form.cart .reset_variations{font-size:14px;color:var(--copper)}
+.woocommerce div.product form.cart .woocommerce-variation-price .price{font:700 24px Figtree,sans-serif;color:var(--copper);margin:6px 0 12px;display:block}
+.woocommerce div.product form.cart .woocommerce-variation-add-to-cart{display:flex;gap:12px;flex-wrap:wrap}
+.woocommerce div.product form.cart .woocommerce-variation-add-to-cart .button{flex:1 1 220px}

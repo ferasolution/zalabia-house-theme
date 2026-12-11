@@ -104,7 +104,7 @@ function zh_product_whatsapp() {
 		/* translators: 1: product name, 2: price */
 		__( "Hi Zalabia House, I'd like to order: %1\$s (%2\$s).", 'zalabia-house' ),
 		$product->get_name(),
-		html_entity_decode( wp_strip_all_tags( wc_price( (float) $product->get_price() ) ) )
+		html_entity_decode( wp_strip_all_tags( $product->get_price_html() ) )
 	);
 	printf(
 		'<a class="btn b-wa wa-product" href="%s" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>%s</a><p class="wa-note">%s</p>',
@@ -204,6 +204,8 @@ function zh_product_art( $product, $cat ) {
 	}
 	$slug = $product->get_slug();
 	$map  = array(
+		'classic'   => 'cinn',
+		'condensed' => 'cream',
 		'chocolate' => 'choc',
 		'pistachio' => 'pista',
 		'sugar'     => 'cinn',
@@ -287,7 +289,8 @@ function zh_shop_menu_data() {
 			'id'  => 'p' . $product->get_id(),
 			'n'   => wp_strip_all_tags( $product->get_name() ),
 			'd'   => wp_strip_all_tags( $product->get_short_description() ),
-			'p'   => (float) $product->get_price(),
+			'p'   => (float) ( $product->is_type( 'variable' ) ? $product->get_variation_price( 'min' ) : $product->get_price() ),
+			'pf'  => $product->is_type( 'variable' ) && $product->get_variation_price( 'min' ) !== $product->get_variation_price( 'max' ) ? 1 : 0,
 			'c'   => $cat,
 			'a'   => zh_product_art( $product, $cat ),
 			't'   => wp_strip_all_tags( $badge ),
@@ -302,48 +305,6 @@ function zh_shop_menu_data() {
  * One-time store setup: categories, products with photos, pickup and delivery,
  * pay at pickup. Runs once in wp-admin after WooCommerce is activated.
  * ------------------------------------------------------------------------ */
-
-/**
- * Products to create. Prices are placeholders until the client confirms them.
- *
- * @return array
- */
-function zh_seed_products() {
-	return array(
-		array( 'Classic Zalabia', 'zalabia', 8, 'classic-zalabia', 'Golden dough balls fried to order, soaked in warm syrup and topped with crushed pistachio.', 'Best seller', array() ),
-		array( 'Chocolate Sprinkle Zalabia', 'zalabia', 9, 'chocolate-zalabia', 'Fresh zalabia with a rich chocolate drizzle and rainbow sprinkles.', '', array() ),
-		array( 'Pistachio Cream Zalabia', 'zalabia', 10, 'pistachio-zalabia', 'Fresh zalabia covered in smooth pistachio cream.', 'New', array() ),
-		array( 'Powdered Sugar Zalabia', 'zalabia', 7, 'sugar-zalabia', 'Light and fluffy zalabia dusted with powdered sugar.', '', array() ),
-		array( 'Kunafa Slice', 'kunafa', 7, 'kunafa-slice', 'A boxed slice of crispy kunafa with sweet cheese, syrup and pistachio.', '', array() ),
-		array( 'Kunafa Round', 'kunafa', 45, 'kunafa-round', 'A whole round kunafa, golden on top with melted sweet cheese inside. Serves 8 to 10.', '', array( 'kunafa-round-side' ) ),
-		array( 'Kunafa Party Tray', 'kunafa', 85, 'kunafa-tray', 'A full tray of kunafa for Eid, weddings and office events. Syrup comes on the side. Serves 20 to 25.', '', array(), true ),
-		array( 'Baklava Rolls', 'baklava-sweets', 15, 'baklava-rolls', 'Crispy rolled baklava filled with nuts and finished with syrup. One dozen.', '', array() ),
-		array( 'Pistachio Baklava Tray', 'baklava-sweets', 90, 'baklava-pistachio-tray', 'A full tray of rolled baklava topped with pistachio. Serves 30 to 40.', '', array(), true ),
-		array( 'Basbousa', 'baklava-sweets', 12, 'basbousa', 'Soft semolina cake soaked in syrup. Six pieces.', '', array( 'basbousa-2' ) ),
-		array( 'Dubai Chocolate Strawberry Cup', 'dubai-specials', 12, 'dubai-strawberry-cup', 'Fresh strawberries layered with crispy kunafa, pistachio cream and chocolate.', 'Popular', array() ),
-		array( 'Dubai Chocolate Kunafa Pie', 'dubai-specials', 9, 'dubai-kunafa-pie', 'A slice of crispy kunafa crust, pistachio cream and a chocolate top.', '', array() ),
-		array( 'Fruit Salad', 'dubai-specials', 8, 'fruit-salad', 'Fresh mixed fruit in a creamy custard.', '', array() ),
-		array( 'Sambosa', 'savory', 10, 'sambosa', 'Golden pastry turnovers with a savory filling. Six pieces.', '', array() ),
-		array( 'Karak Chai', 'drinks', 4, 'karak-chai', 'Strong milk tea cooked with spices, served hot.', '', array() ),
-	);
-}
-
-/**
- * Product categories to create, in menu order.
- *
- * @return array slug => name
- */
-function zh_seed_categories() {
-	return array(
-		'zalabia'        => 'Zalabia',
-		'kunafa'         => 'Kunafa',
-		'baklava-sweets' => 'Baklava and sweets',
-		'dubai-specials' => 'Dubai specials',
-		'savory'         => 'Savory',
-		'drinks'         => 'Drinks',
-		'party-trays'    => 'Party trays',
-	);
-}
 
 /**
  * Add a theme photo to the Media Library.
@@ -388,62 +349,8 @@ function zh_seed_shop() {
 		set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 	}
 
-	$cat_ids = array();
-	$order   = 0;
-	foreach ( zh_seed_categories() as $slug => $name ) {
-		$term = get_term_by( 'slug', $slug, 'product_cat' );
-		if ( ! $term ) {
-			$made = wp_insert_term( $name, 'product_cat', array( 'slug' => $slug ) );
-			$tid  = is_wp_error( $made ) ? 0 : (int) $made['term_id'];
-		} else {
-			$tid = (int) $term->term_id;
-		}
-		if ( $tid ) {
-			update_term_meta( $tid, 'order', $order++ );
-			$cat_ids[ $slug ] = $tid;
-		}
-	}
-
-	$pos = 0;
-	foreach ( zh_seed_products() as $row ) {
-		list( $name, $cat, $price, $img, $desc, $badge, $extra ) = $row;
-		$tray = ! empty( $row[7] );
-		if ( get_page_by_path( sanitize_title( $name ), OBJECT, 'product' ) ) {
-			continue;
-		}
-		$product = new WC_Product_Simple();
-		$product->set_name( $name );
-		$product->set_status( 'publish' );
-		$product->set_regular_price( (string) $price );
-		$product->set_short_description( $desc );
-		$product->set_description( $desc . "\n\n" . __( 'Made fresh to order. Order a day ahead for trays and large orders.', 'zalabia-house' ) );
-		$product->set_menu_order( $pos++ );
-		$product->set_reviews_allowed( false );
-		$cats = array( $cat_ids[ $cat ] ?? 0 );
-		if ( $tray && isset( $cat_ids['party-trays'] ) ) {
-			$cats[] = $cat_ids['party-trays'];
-		}
-		$product->set_category_ids( array_filter( $cats ) );
-		if ( $badge ) {
-			$product->update_meta_data( 'zh_badge', $badge );
-		}
-		$pid = $product->save();
-		$main = zh_seed_image( $img, $pid );
-		if ( $main ) {
-			$product->set_image_id( $main );
-		}
-		$gallery = array();
-		foreach ( $extra as $more ) {
-			$gid = zh_seed_image( $more, $pid );
-			if ( $gid ) {
-				$gallery[] = $gid;
-			}
-		}
-		if ( $gallery ) {
-			$product->set_gallery_image_ids( $gallery );
-		}
-		$product->save();
-	}
+	zh_catalog_build();
+	update_option( 'zh_catalog_version', '2', false );
 
 	zh_seed_store_settings();
 	update_option( 'zh_shop_seeded', gmdate( 'c' ), false );
