@@ -168,8 +168,8 @@ function zh_front_meta() {
 	return apply_filters(
 		'zh_front_meta',
 		array(
-			'title' => 'Zalabia House | Fresh Zalabia, Arabic Coffee & Karak Tea',
-			'desc'  => 'Golden zalabia fried to order with warm syrup, plus Arabic coffee, lattes and karak tea. Order on WhatsApp or book a party tray for Eid and events.',
+			'title' => 'Zalabia House | Fresh Zalabia, Kunafa and Party Trays',
+			'desc'  => 'Fresh zalabia, kunafa, baklava, Dubai chocolate desserts, falafel and shawarma trays. Order online for pickup or local delivery, or on WhatsApp.',
 		)
 	);
 }

@@ -6,7 +6,17 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-$zh_items = zh_card_products( '', 6 );
+$zh_items = array();
+foreach ( array( 'classic-zalabia', 'pistachio-zalabia', 'chocolate-zalabia', 'kunafa-tray', 'dubai-chocolate-cheesecake', 'dubai-chocolate-zalabia-strawberry-cup' ) as $zh_fslug ) {
+	$zh_fpost = zh_has_shop() ? get_page_by_path( $zh_fslug, OBJECT, 'product' ) : null;
+	$zh_fprod = $zh_fpost ? wc_get_product( $zh_fpost->ID ) : null;
+	if ( $zh_fprod && 'publish' === $zh_fprod->get_status() ) {
+		$zh_items[] = $zh_fprod;
+	}
+}
+if ( count( $zh_items ) < 3 ) {
+	$zh_items = zh_card_products( '', 6 );
+}
 if ( ! $zh_items ) {
 	return;
 }
